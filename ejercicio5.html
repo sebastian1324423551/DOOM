@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ejercicio-container">
+    <h1>Ejercicio 5: Manejo de Eventos</h1>
+    
+    <button id="clickMe">Haz clic en mí</button>
+    <button id="removeEvent">Eliminar Evento del Botón</button>
+    
+    <p id="estado">El evento está ACTIVADO</p>
+    
+    <a href="index.html" class="back-button">Volver al Menú</a>
+
+    <script>
+        const botonClick = document.getElementById('clickMe');
+        const estado = document.getElementById('estado');
+        
+        function mostrarAlert() { alert('¡Botón clickeado!'); }
+        
+        botonClick.addEventListener('click', mostrarAlert);
+        
+        document.getElementById('removeEvent').addEventListener('click', function() {
+            botonClick.removeEventListener('click', mostrarAlert);
+            estado.textContent = 'El evento está DESACTIVADO';
+            estado.style.color = 'red';
+            botonClick.disabled = true;
+        });
+    </script>
+</body>
+</html>

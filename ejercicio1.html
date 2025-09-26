@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .elemento { padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .resultado { background: #f0f8ff; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body class="ejercicio-container">
+    <h1>Ejercicio 1: Seleccionar y Mostrar Elementos</h1>
+    
+    <div class="elemento" id="info">Este es el contenido del div con ID info</div>
+    <p class="elemento detalle">Este es un párrafo con clase detalle</p>
+    <p class="elemento">Este es otro párrafo</p>
+    <p class="elemento">Y este es un tercer párrafo</p>
+    <a href="#" class="elemento">Enlace de ejemplo</a>
+    
+    <div class="resultado">
+        <h3>Resultados:</h3>
+        <div id="resultados"></div>
+    </div>
+    
+    <button onclick="mostrarInfoDiv()">1. Mostrar Info del Div</button>
+    <button onclick="modificarDetalle()">2. Modificar Detalle</button>
+    <button onclick="cambiarColorParrafos()">3. Cambiar Color Párrafos</button>
+    <button onclick="resetear()">Resetear</button>
+    
+    <a href="index.html" class="back-button">Volver al Menú</a>
+
+    <script>
+        function mostrarInfoDiv() {
+            const infoDiv = document.getElementById('info');
+            const resultados = document.getElementById('resultados');
+            resultados.innerHTML = `<p><strong>Texto del div info:</strong> "${infoDiv.textContent}"</p>`;
+            infoDiv.style.background = '#e6ffe6';
+        }
+
+        function modificarDetalle() {
+            const detalle = document.querySelector('.detalle');
+            detalle.textContent = ' Este es un detalle modificado dinámicamente';
+            detalle.style.background = '#fff3cd';
+        }
+
+        function cambiarColorParrafos() {
+            document.querySelectorAll('p').forEach((p, index) => {
+                p.style.background = index % 2 === 0 ? '#d4edda' : '#cce7ff';
+                p.innerHTML = ` Párrafo ${index + 1} modificado`;
+            });
+        }
+
+        function resetear() {
+            location.reload();
+        }
+
+        // Ejecutar automáticamente al cargar
+        setTimeout(() => {
+            mostrarInfoDiv();
+            setTimeout(modificarDetalle, 1000);
+            setTimeout(cambiarColorParrafos, 2000);
+        }, 500);
+    </script>
+</body>
+</html>

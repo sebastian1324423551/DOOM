@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ejercicio-container">
+    <h1>Ejercicio 4: Reemplazar Elementos</h1>
+    
+    <div class="original">Este es el primer elemento (sera reemplazado)</div>
+    <div>Este es el segundo elemento</div>
+    <div>Este es el tercer elemento</div>
+    
+    <button onclick="reemplazarDiv()">Reemplazar el primer elemento</button>
+    
+    <a href="index.html" class="back-button">Volver al Menú</a>
+
+    <script>
+        function reemplazarDiv() {
+            const nuevoDiv = document.createElement('div');
+            nuevoDiv.textContent = 'Soy el nuevo elemento';
+            nuevoDiv.style.background = '#e6ffe6';
+            nuevoDiv.style.padding = '15px';
+            nuevoDiv.style.margin = '10px 0';
+            nuevoDiv.style.border = '2px solid #333';
+            nuevoDiv.style.borderRadius = '5px';
+            
+            const primerDiv = document.querySelector('div');
+            primerDiv.parentNode.replaceChild(nuevoDiv, primerDiv);
+        }
+    </script>
+</body>
+</html>

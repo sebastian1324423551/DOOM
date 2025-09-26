@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .elemento-modificable { 
+            padding: 15px; margin: 15px 0; border: 2px dashed #667eea; 
+            border-radius: 5px; background: #f8f9fa; 
+        }
+        .cambios { background: #fff3cd; padding: 15px; margin: 15px 0; border-radius: 5px; }
+    </style>
+</head>
+<body class="ejercicio-container">
+    <h1>Ejercicio 2: Modificar Contenido y Atributos</h1>
+    
+    <div class="elemento-modificable titulo"> Título Original - Haz clic en los botones para modificarme</div>
+    <a href="#" class="elemento-modificable" id="miEnlace"> Ir a página actual (será modificado)</a>
+    
+    <div class="cambios">
+        <h3>Cambios realizados:</h3>
+        <ul id="listaCambios"></ul>
+    </div>
+    
+    <button onclick="cambiarEnlace()">1. Cambiar Enlace a Google</button>
+    <button onclick="cambiarTitulo()">2. Modificar Título</button>
+    <button onclick="cambiarColorFondo()">3. Cambiar Color de Fondo</button>
+    <button onclick="agregarEstilo()">4. Agregar Estilos al Título</button>
+    <button onclick="resetear()">Resetear Todo</button>
+    
+    <a href="index.html" class="back-button">Volver al Menú</a>
+
+    <script>
+        const cambiosLista = document.getElementById('listaCambios');
+        
+        function agregarCambio(texto) {
+            const li = document.createElement('li');
+            li.textContent = texto;
+            cambiosLista.appendChild(li);
+        }
+
+        function cambiarEnlace() {
+            const enlace = document.querySelector('#miEnlace');
+            enlace.href = 'https://www.google.com';
+            enlace.target = '_blank';
+            enlace.innerHTML = '🌐 <strong>Ir a Google (Nueva ventana)</strong>';
+            enlace.style.background = '#d4edda';
+            agregarCambio(' Enlace modificado: Ahora apunta a Google y se abre en nueva ventana');
+        }
+
+        function cambiarTitulo() {
+            const titulo = document.querySelector('.titulo');
+            titulo.innerHTML = ' <strong>Título Modificado Exitosamente!</strong>';
+            titulo.style.background = '#ffeaa7';
+            titulo.style.color = '#2d3436';
+            titulo.style.fontSize = '1.3em';
+            agregarCambio(' Título modificado: Nuevo contenido y estilos aplicados');
+        }
+
+        function cambiarColorFondo() {
+            document.body.style.background = 'linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%)';
+            agregarCambio(' Color de fondo cambiado: Gradiente naranja/amarillo');
+        }
+
+        function agregarEstilo() {
+            const titulo = document.querySelector('.titulo');
+            titulo.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+            titulo.style.transform = 'scale(1.05)';
+            titulo.style.transition = 'all 0.3s ease';
+            agregarCambio(' Estilos adicionales: Sombra, escala y transición aplicadas');
+        }
+
+        function resetear() {
+            location.reload();
+        }
+
+        // Demostración automática
+        setTimeout(() => {
+            cambiarEnlace();
+            setTimeout(cambiarTitulo, 800);
+            setTimeout(cambiarColorFondo, 1600);
+            setTimeout(agregarEstilo, 2400);
+        }, 500);
+    </script>
+</body>
+</html>

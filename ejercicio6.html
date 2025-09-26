@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .input-section { margin: 20px 0; }
+        #nuevaTarea { padding: 10px; width: 300px; margin-right: 10px; }
+        .stats { margin: 15px 0; font-weight: bold; }
+        .tarea { 
+            background: #f9f9f9; padding: 10px; margin: 5px 0; border-radius: 5px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid #667eea;
+        }
+        .tarea.completada { opacity: 0.6; text-decoration: line-through; border-left-color: #4CAF50; }
+        .botones-tarea button { padding: 5px 10px; margin-left: 5px; }
+        .mensaje-vacio { text-align: center; color: #666; font-style: italic; margin: 20px 0; }
+    </style>
+</head>
+<body class="ejercicio-container">
+    <h1>📝 Gestión de Tareas</h1>
+    
+    <div class="input-section">
+        <input type="text" id="nuevaTarea" placeholder="Escribe una nueva tarea...">
+        <button id="agregarTarea">➕ Agregar Tarea</button>
+    </div>
+    
+    <div class="stats">
+        <span id="totalTareas">Total: 0</span> | 
+        <span id="tareasCompletadas">Completadas: 0</span> | 
+        <span id="tareasPendientes">Pendientes: 0</span>
+    </div>
+    
+    <div id="listaTareas"></div>
+    
+    <a href="index.html" class="back-button">Volver al Menú</a>
+
+    <script>
+        let tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+        
+        function actualizarContadores() {
+            const total = tareas.length;
+            const completadas = tareas.filter(t => t.completada).length;
+            document.getElementById('totalTareas').textContent = `Total: ${total}`;
+            document.getElementById('tareasCompletadas').textContent = `Completadas: ${completadas}`;
+            document.getElementById('tareasPendientes').textContent = `Pendientes: ${total - completadas}`;
+        }
+
+        function renderizarTareas() {
+            const lista = document.getElementById('listaTareas');
+            lista.innerHTML = tareas.length ? '' : '<p class="mensaje-vacio">No hay tareas. ¡Agrega tu primera tarea!</p>';
+            
+            tareas.forEach((tarea, index) => {
+                const tareaDiv = document.createElement('div');
+                tareaDiv.className = `tarea ${tarea.completada ? 'completada' : ''}`;
+                tareaDiv.innerHTML = `
+                    <span>${tarea.texto}</span>
+                    <div class="botones-tarea">
+                        <button onclick="toggleCompletada(${index})">${tarea.completada ? '↶' : '✓'}</button>
+                        <button onclick="eliminarTarea(${index})" style="background:#f44336">✕</button>
+                    </div>
+                `;
+                lista.appendChild(tareaDiv);
+            });
+        }
+
+        window.toggleCompletada = (index) => {
+            tareas[index].completada = !tareas[index].completada;
+            localStorage.setItem('tareas', JSON.stringify(tareas));
+            renderizarTareas();
+            actualizarContadores();
+        }
+
+        window.eliminarTarea = (index) => {
+            if (confirm('¿Eliminar esta tarea?')) {
+                tareas.splice(index, 1);
+                localStorage.setItem('tareas', JSON.stringify(tareas));
+                renderizarTareas();
+                actualizarContadores();
+            }
+        }
+
+        document.getElementById('agregarTarea').addEventListener('click', () => {
+            const input = document.getElementById('nuevaTarea');
+            const texto = input.value.trim();
+            if (texto) {
+                tareas.push({ texto, completada: false });
+                localStorage.setItem('tareas', JSON.stringify(tareas));
+                renderizarTareas();
+                actualizarContadores();
+                input.value = '';
+                input.focus();
+            }
+        });
+
+        document.getElementById('nuevaTarea').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') document.getElementById('agregarTarea').click();
+        });
+
+        renderizarTareas();
+        actualizarContadores();
+    </script>
+</body>
+</html>

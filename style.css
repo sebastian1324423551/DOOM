@@ -1,0 +1,46 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: linear-gradient(135deg, #a5cfe9 0%, #75d8e5 100%); 
+    min-height: 100vh; padding: 20px; 
+}
+.container { max-width: 1200px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 40px; color: white; }
+header h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+header p { font-size: 1.2rem; opacity: 0.9; }
+
+.exercises-nav { 
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 20px; margin-bottom: 40px; 
+}
+.exercise-card { 
+    background: white; padding: 25px; border-radius: 15px; text-decoration: none; 
+    color: #333; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+    border: 3px solid transparent; 
+}
+.exercise-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); border-color: #667eea; }
+.exercise-card h3 { color: #cacddc; margin-bottom: 10px; font-size: 1.5rem; }
+.exercise-card p { color: #666; line-height: 1.5; }
+
+footer { text-align: center; color: rgb(203, 198, 198); padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+/* Estilos comunes para ejercicios */
+.ejercicio-container { max-width: 800px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif; }
+.back-button { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; }
+button { padding: 10px 20px; background-color: #62bdcb; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+/* Estilos para ejercicios interactivos */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.elemento {
+    transition: all 0.3s ease;
+}
+
+.cambios li {
+    margin: 5px 0;
+    padding: 5px;
+    background: white;
+    border-radius: 3px;
+}
